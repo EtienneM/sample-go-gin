@@ -16,7 +16,7 @@ jobs:
     if: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-24.04
     steps:
-      - uses: Scalingo/actions/go-linter@main
+      - uses: Scalingo/actions/go-linter@fix/71/go-linter_safe_working-directory
 
   tests:
     name: Unit Tests

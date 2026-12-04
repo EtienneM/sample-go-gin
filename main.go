@@ -27,6 +27,10 @@ func main() {
 	m := gin.Default()
 	m.LoadHTMLGlob("templates/*")
 
+	if _, err := os.Open("toto"); err != nil {
+		panic(err)
+	}
+
 	m.GET("/", func(c *gin.Context) {
 		waitQuery := c.Request.URL.Query().Get("wait")
 		primeQuery := c.Request.URL.Query().Get("prime")
